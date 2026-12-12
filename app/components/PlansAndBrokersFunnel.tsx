@@ -96,21 +96,6 @@ export function PlansAndBrokersFunnel({
     setModalOpen(true);
   }
 
-  function handleBrokerClick(
-    e: React.MouseEvent<HTMLAnchorElement>,
-    broker: BrokerItem
-  ) {
-    if (registered) {
-      return;
-    }
-    e.preventDefault();
-    setError(null);
-    setSubmitted(false);
-    setSelectedPlan("Trial");
-    setSelectedBroker(broker.name);
-    setModalOpen(true);
-  }
-
   function resolveDestination(planName: string, brokerName: string) {
     const planObj = plans.find((p) => p.name === planName);
     const brokerObj = brokers.find((b) => b.name === brokerName);
@@ -253,10 +238,12 @@ export function PlansAndBrokersFunnel({
                   </div>
                 )}
                 <h3>{p.name}</h3>
-                <div className="price">
-                  {p.price} <small>{p.per}</small>
-                </div>
-                <div className="was">{p.was}</div>
+                {p.price ? (
+                  <div className="price">
+                    {p.price} <small>{p.per}</small>
+                  </div>
+                ) : null}
+                {p.was ? <div className="was">{p.was}</div> : null}
                 {p.cond ? (
                   <ol className="feat cond">
                     {p.feat.map((f) => (
@@ -326,35 +313,68 @@ export function PlansAndBrokersFunnel({
             )}
           </div>
           <div className="bk">
-            {brokers.map((b, idx) => (
-              <a
-                key={b.name}
-                href={b.url}
-                rel="noopener noreferrer sponsored"
-                target="_blank"
-                className="card-glow"
-                data-reveal=""
-                style={delayStyle(idx * 90)}
-                onClick={(e) => handleBrokerClick(e, b)}
-                data-cta={`broker-${idx + 1}`}
-              >
-                <small className="off">Official link</small>
-                <b>{b.name}</b>
-                <span>{b.offer}</span>
-                <em>
-                  {registered
-                    ? "Open account →"
-                    : "Fill form & open account →"}
-                </em>
-              </a>
-            ))}
+            {brokers.map((b, idx) =>
+              registered ? (
+                <a
+                  key={b.name}
+                  href={b.url}
+                  rel="noopener noreferrer sponsored"
+                  target="_blank"
+                  className="bk-card card-glow"
+                  data-reveal=""
+                  style={delayStyle(idx * 90)}
+                  data-cta={`broker-${idx + 1}`}
+                >
+                  <div className="bk-head">
+                    <small className="off">Official link</small>
+                    <span className="bk-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </span>
+                  </div>
+                  <b>{b.name}</b>
+                  <span>{b.offer}</span>
+                  <em>Open account →</em>
+                </a>
+              ) : (
+                <button
+                  key={b.name}
+                  type="button"
+                  className="bk-card card-glow"
+                  data-reveal=""
+                  style={delayStyle(idx * 90)}
+                  onClick={() => {
+                    setError(null);
+                    setSubmitted(false);
+                    setSelectedPlan("Trial");
+                    setSelectedBroker(b.name);
+                    setModalOpen(true);
+                  }}
+                  data-cta={`broker-${idx + 1}`}
+                >
+                  <div className="bk-head">
+                    <small className="off">Official link</small>
+                    <span className="bk-ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                    </span>
+                  </div>
+                  <b>{b.name}</b>
+                  <span>{b.offer}</span>
+                  <em>Fill form &amp; open account →</em>
+                </button>
+              )
+            )}
           </div>
           <div className="section-cta" data-reveal="">
             <div className="section-cta-copy">
               <b>Opened your broker account or prefer direct VIP?</b>
               <span>
-                Compare Free Trial, Silver ($21/mo), and Gold ($49/quarterly)
-                plans.
+                Compare Free Trial, Silver, and Gold plans.
               </span>
             </div>
             <div className="section-cta-acts">
@@ -490,7 +510,7 @@ export function PlansAndBrokersFunnel({
                       >
                         {plans.map((p) => (
                           <option key={p.name} value={p.name}>
-                            {p.name} — {p.price} {p.per}
+                            {p.price ? `${p.name} — ${p.price} ${p.per}` : p.name}
                           </option>
                         ))}
                       </select>

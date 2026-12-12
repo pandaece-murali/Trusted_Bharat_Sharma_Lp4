@@ -44,8 +44,8 @@ const CONFIG = {
     },
     {
       name: "Silver",
-      price: "$21",
-      per: "/ month",
+      price: "",
+      per: "",
       was: "",
       pay: "https://your-payment-link/silver",
       cond: false,
@@ -62,9 +62,9 @@ const CONFIG = {
     },
     {
       name: "Gold",
-      price: "$49",
-      per: "/ quarterly",
-      was: "$63",
+      price: "",
+      per: "",
+      was: "",
       hot: "Most popular",
       pay: "https://your-payment-link/gold",
       cond: false,
@@ -167,7 +167,20 @@ export default function Home() {
       <nav className="site-nav">
         <div className="wrap">
           <a className="logo" href="#top">
-            <i />
+            <i>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 4 3 5-6" />
+              </svg>
+            </i>
             <span className="brand">{CONFIG.brand}</span>
           </a>
           <div className="links">
@@ -191,10 +204,54 @@ export default function Home() {
       </nav>
 
       <header className="hero band" id="top">
+        <svg
+          className="hero-bg-svg"
+          viewBox="0 0 1200 520"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="heroCurveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#10B981" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="#34D399" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#FBBF24" stopOpacity="0.45" />
+            </linearGradient>
+          </defs>
+          <g stroke="#334155" strokeWidth="1" strokeDasharray="4 6" opacity="0.5">
+            <line x1="0" y1="130" x2="1200" y2="130" />
+            <line x1="0" y1="260" x2="1200" y2="260" />
+            <line x1="0" y1="390" x2="1200" y2="390" />
+          </g>
+          <g className="hero-float" opacity="0.75">
+            <line x1="70" y1="354" x2="70" y2="432" stroke="#10B981" strokeWidth="2" />
+            <rect x="61" y="370" width="18" height="46" rx="4" fill="#10B981" />
+            <line x1="150" y1="334" x2="150" y2="404" stroke="#334155" strokeWidth="2" />
+            <rect x="141" y="350" width="18" height="38" rx="4" fill="#334155" />
+            <line x1="230" y1="300" x2="230" y2="388" stroke="#10B981" strokeWidth="2" />
+            <rect x="221" y="316" width="18" height="52" rx="4" fill="#10B981" />
+            <line x1="310" y1="274" x2="310" y2="358" stroke="#FBBF24" strokeWidth="2" />
+            <rect x="301" y="290" width="18" height="48" rx="4" fill="#FBBF24" />
+            <line x1="920" y1="220" x2="920" y2="310" stroke="#10B981" strokeWidth="2" />
+            <rect x="911" y="236" width="18" height="54" rx="4" fill="#10B981" />
+            <line x1="1010" y1="180" x2="1010" y2="270" stroke="#34D399" strokeWidth="2" />
+            <rect x="1001" y="196" width="18" height="52" rx="4" fill="#34D399" />
+            <line x1="1100" y1="140" x2="1100" y2="230" stroke="#FBBF24" strokeWidth="2" />
+            <rect x="1091" y="156" width="18" height="52" rx="4" fill="#FBBF24" />
+            <path
+              d="M40 410 Q 320 340, 580 285 T 1150 155"
+              fill="none"
+              stroke="url(#heroCurveGrad)"
+              strokeWidth="3"
+            />
+          </g>
+        </svg>
         <div className="wrap">
           <div data-reveal="" className="is-visible">
             <div className="pill">
-              Trial: <b>Free for 15 days</b> · via our official broker links
+              <span className="pill-dot" aria-hidden="true" />
+              <span>
+                Trial: <b>Free for 15 days</b> · via our official broker links
+              </span>
             </div>
             <h1>
               <span>Gold</span>, BTC and Forex signals, straight to your Telegram
@@ -229,15 +286,33 @@ export default function Home() {
             </div>
             <div className="facts">
               <div className="card-glow">
-                <b>Free</b>
+                <b>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  Free
+                </b>
                 <span>15-day trial</span>
               </div>
               <div className="card-glow">
-                <b>SL + TP</b>
+                <b>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
+                  </svg>
+                  SL + TP
+                </b>
                 <span>in every signal</span>
               </div>
               <div className="card-glow">
-                <b>Telegram</b>
+                <b>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                  Telegram
+                </b>
                 <span>instant alerts</span>
               </div>
             </div>
@@ -258,14 +333,35 @@ export default function Home() {
           </div>
           <div className="mk">
             <div className="g card-glow" data-reveal="" style={delayStyle(0)}>
-              <b>Gold</b>
+              <span className="mk-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 19h12l-2-6H8l-2 6Z" />
+                  <path d="M9 13h6l-1.5-5h-3L9 13Z" />
+                  <path d="M12 3v2" />
+                </svg>
+              </span>
+              <b>Gold (XAU/USD)</b>
               <span>Our main focus, with daily setups</span>
             </div>
             <div className="card-glow" data-reveal="" style={delayStyle(80)}>
+              <span className="mk-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9.5 8h4a2 2 0 0 1 0 4h-4Zm0 4h4.5a2 2 0 0 1 0 4H9.5Z" />
+                  <path d="M11 6v2m2-2v2m-2 8v2m2-2v2" />
+                </svg>
+              </span>
               <b>BTC</b>
               <span>Bitcoin calls on clear trend moves</span>
             </div>
             <div className="card-glow" data-reveal="" style={delayStyle(160)}>
+              <span className="mk-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8" />
+                  <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
+                </svg>
+              </span>
               <b>Major Forex Pairs</b>
               <span>Liquid pairs with tight spreads</span>
             </div>
@@ -299,7 +395,16 @@ export default function Home() {
           <h2 data-reveal="">How it works</h2>
           <div className="grid4">
             <div className="step card-glow" data-reveal="" style={delayStyle(0)}>
-              <div className="n">1</div>
+              <div className="step-top">
+                <div className="n">1</div>
+                <span className="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M19 8v6m3-3h-6" />
+                  </svg>
+                </span>
+              </div>
               <h3>Open your account</h3>
               <p>
                 Open your trading account using our official partner broker
@@ -307,7 +412,16 @@ export default function Home() {
               </p>
             </div>
             <div className="step card-glow" data-reveal="" style={delayStyle(80)}>
-              <div className="n">2</div>
+              <div className="step-top">
+                <div className="n">2</div>
+                <span className="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="6" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                    <circle cx="16" cy="15" r="1" />
+                  </svg>
+                </span>
+              </div>
               <h3>Deposit and trade</h3>
               <p>
                 Deposit a minimum of $100 (recommended $500–$1,000 USD) and
@@ -315,7 +429,14 @@ export default function Home() {
               </p>
             </div>
             <div className="step card-glow" data-reveal="" style={delayStyle(160)}>
-              <div className="n">3</div>
+              <div className="step-top">
+                <div className="n">3</div>
+                <span className="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+              </div>
               <h3>Message us</h3>
               <p>
                 Send us a message to confirm. We verify and add you to the VIP
@@ -323,7 +444,15 @@ export default function Home() {
               </p>
             </div>
             <div className="step card-glow" data-reveal="" style={delayStyle(240)}>
-              <div className="n">4</div>
+              <div className="step-top">
+                <div className="n">4</div>
+                <span className="step-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m22 7-8.5 8.5-5-5L2 17" />
+                    <path d="M16 7h6v6" />
+                  </svg>
+                </span>
+              </div>
               <h3>15 days of calls</h3>
               <p>
                 Follow Gold, BTC and forex signals free for 15 days, with live
@@ -355,7 +484,13 @@ export default function Home() {
           <h2 data-reveal="">Is this for you?</h2>
           <div className="two">
             <div className="box yes card-glow" data-reveal="" style={delayStyle(0)}>
-              <h3>Good fit if you</h3>
+              <div className="box-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <h3>Good fit if you</h3>
+              </div>
               <ul>
                 <li>Want ready setups instead of spending hours on charts</li>
                 <li>Can follow Telegram alerts during market hours</li>
@@ -364,7 +499,13 @@ export default function Home() {
               </ul>
             </div>
             <div className="box no card-glow" data-reveal="" style={delayStyle(90)}>
-              <h3>Not a fit if you</h3>
+              <div className="box-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6m0-6 6 6" />
+                </svg>
+                <h3>Not a fit if you</h3>
+              </div>
               <ul>
                 <li>Expect guaranteed or fixed monthly profits</li>
                 <li>Plan to trade with borrowed or emergency money</li>
@@ -453,6 +594,13 @@ export default function Home() {
 
       <section className="band close">
         <div className="wrap" data-reveal="">
+          <span className="close-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <path d="m7 14 4-4 4 3 5-6" />
+            </svg>
+            Daily Gold, BTC &amp; Forex Setups
+          </span>
           <h2>Try 15 days of Gold, BTC and Forex calls free</h2>
           <p className="lead">
             Join the free channel to see our style first, or open your account
