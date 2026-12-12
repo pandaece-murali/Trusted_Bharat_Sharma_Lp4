@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InteractiveChart } from "./components/InteractiveChart";
 import { MotionEffects } from "./components/MotionEffects";
+import { PlansAndBrokersFunnel } from "./components/PlansAndBrokersFunnel";
 import { StickyConversionBar } from "./components/StickyConversionBar";
 
 interface Plan {
@@ -21,10 +21,10 @@ interface Plan {
 
 /* ===== EDIT THESE: your brand, links, plans and brokers ===== */
 const CONFIG = {
-  brand: "PHD FX Traders",
+  brand: "Phd Fx & Gold Trader",
   links: {
     telegram: "https://t.me/your_channel", // free public channel
-    whatsapp: "https://wa.me/918574716196", // +91 85747 16196
+    whatsapp: "https://wa.me/66930192187", // +66 93 019 2187
     trial: "#plans",
   },
   plans: [
@@ -37,7 +37,7 @@ const CONFIG = {
       cond: true,
       feat: [
         "Open your trading account using our official links.",
-        "Deposit a minimum of $100 and place 1 trade.",
+        "Deposit a minimum of $100 (recommended $500–$1,000 USD) and place 1 trade.",
         "Once all the steps are completed, simply message us to confirm your participation.",
       ],
       cta: "Open account via our links",
@@ -110,7 +110,7 @@ const COMPARISON_ROWS = [
 const FAQS = [
   {
     q: "How do I get the free trial?",
-    a: "Open your trading account using our official links, deposit a minimum of $100 and place 1 trade. Then message us to confirm and we add you to the VIP channel for 15 days.",
+    a: "Open your trading account using our official links, deposit a minimum of $100 (recommended $500–$1,000 USD) and place 1 trade. Then message us to confirm and we add you to the VIP channel for 15 days.",
   },
   {
     q: "How many signals per day?",
@@ -118,7 +118,7 @@ const FAQS = [
   },
   {
     q: "How much capital do I need?",
-    a: "You can start with a small account and micro lots. Whatever you use, risk only 1–2% of the account on a single trade.",
+    a: "Minimum deposit is $100, though we recommend $500–$1,000 USD for comfortable position sizing. Whatever you use, risk only 1–2% of the account on a single trade.",
   },
   {
     q: "Which broker should I use?",
@@ -138,7 +138,7 @@ const FAQS = [
   },
   {
     q: "Is the trial really free?",
-    a: "Yes, we charge nothing for it. The $100 is your own trading deposit in your broker account, not a fee paid to us.",
+    a: "Yes, we charge nothing for it. Your deposit (minimum $100, recommended $500–$1,000 USD) is your own trading capital in your broker account, not a fee paid to us.",
   },
 ];
 
@@ -309,7 +309,10 @@ export default function Home() {
             <div className="step card-glow" data-reveal="" style={delayStyle(80)}>
               <div className="n">2</div>
               <h3>Deposit and trade</h3>
-              <p>Deposit a minimum of $100 and place 1 trade.</p>
+              <p>
+                Deposit a minimum of $100 (recommended $500–$1,000 USD) and
+                place 1 trade.
+              </p>
             </div>
             <div className="step card-glow" data-reveal="" style={delayStyle(160)}>
               <div className="n">3</div>
@@ -332,8 +335,8 @@ export default function Home() {
             <div className="section-cta-copy">
               <b>Ready to unlock your 15-day free VIP access?</b>
               <span>
-                Pick a partner broker below, fund $100+, and message us to get
-                added.
+                Pick a partner broker below, fund $100+ (recommended $500–$1,000
+                USD), and message us to get added.
               </span>
             </div>
             <div className="section-cta-acts">
@@ -345,126 +348,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="plans" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div data-reveal="">
-            <h2>Choose your plan</h2>
-            <p className="lead">
-              Start free for 15 days. Upgrade to Silver or Gold only if the style
-              suits you.
-            </p>
-          </div>
-          <div className="plans">
-            {CONFIG.plans.map((p, idx) => (
-              <div
-                key={p.name}
-                className={`plan card-glow${p.hot ? " hot" : ""}`}
-                data-reveal=""
-                style={delayStyle(idx * 90)}
-              >
-                {p.hot ? <span className="tag">{p.hot}</span> : null}
-                {p.image ? (
-                  <div
-                    className={`plan-media ${
-                      p.imageKind === "silver" ? "silver-bg" : "gold-bg"
-                    }`}
-                  >
-                    <Image
-                      src={p.image}
-                      alt={p.imageAlt ?? p.name}
-                      width={600}
-                      height={360}
-                      style={{
-                        objectFit:
-                          p.imageKind === "silver" ? "contain" : "cover",
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <div className="plan-media trial-bg">
-                    <span className="trial-pill">VIP Access</span>
-                    <strong>15-Day Free Trial</strong>
-                    <span>Gold, BTC &amp; Forex on Telegram</span>
-                  </div>
-                )}
-                <h3>{p.name}</h3>
-                <div className="price">
-                  {p.price} <small>{p.per}</small>
-                </div>
-                <div className="was">{p.was}</div>
-                {p.cond ? (
-                  <ol className="feat cond">
-                    {p.feat.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ol>
-                ) : (
-                  <ul className="feat">
-                    {p.feat.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                )}
-                <a
-                  className={`btn ${p.hot || p.cond ? "cta" : "ghost"}`}
-                  href={p.pay}
-                  data-cta={`plan-${p.name.toLowerCase()}`}
-                >
-                  {p.cta}
-                </a>
-              </div>
-            ))}
-          </div>
-          <p className="note" data-reveal="">
-            All prices are in USD. Plans are one-time payments and do not
-            auto-renew.
-          </p>
-        </div>
-      </section>
-
-      <section className="band brokers" id="brokers">
-        <div className="wrap">
-          <div data-reveal="">
-            <h2>Our partner brokers</h2>
-            <p className="lead">
-              Open your account through these official links to unlock the free
-              15-day trial and the broker offers below.
-            </p>
-          </div>
-          <div className="bk">
-            {CONFIG.brokers.map((b, idx) => (
-              <a
-                key={b.name}
-                href={b.url}
-                rel="noopener noreferrer sponsored"
-                target="_blank"
-                className="card-glow"
-                data-reveal=""
-                style={delayStyle(idx * 90)}
-              >
-                <small className="off">Official link</small>
-                <b>{b.name}</b>
-                <span>{b.offer}</span>
-                <em>Open account →</em>
-              </a>
-            ))}
-          </div>
-          <div className="section-cta" data-reveal="">
-            <div className="section-cta-copy">
-              <b>Opened your broker account or prefer direct VIP?</b>
-              <span>
-                Compare Free Trial, Silver ($21/mo), and Gold ($49/quarterly)
-                plans.
-              </span>
-            </div>
-            <div className="section-cta-acts">
-              <a className="btn cta" href="#plans" data-cta="brokers-plans">
-                Choose Your Plan →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlansAndBrokersFunnel plans={CONFIG.plans} brokers={CONFIG.brokers} />
 
       <section className="band">
         <div className="wrap">

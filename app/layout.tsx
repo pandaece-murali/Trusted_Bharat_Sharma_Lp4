@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PHD FX Traders",
+  title: "Phd Fx & Gold Trader",
   description:
     "Gold, BTC and major forex pairs signals delivered straight to your Telegram. Try the VIP channel free for 15 days via our official partner broker links.",
 };

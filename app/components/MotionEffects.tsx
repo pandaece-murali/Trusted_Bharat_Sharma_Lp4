@@ -66,6 +66,23 @@ export function MotionEffects() {
       };
       hero?.addEventListener("pointermove", onHeroMove, { passive: true });
 
+      // 5. Tactile ripple animation on button tap/click
+      const onBtnPointerDown = (e: PointerEvent) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>(".btn");
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        btn.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      };
+      document.addEventListener("pointerdown", onBtnPointerDown, { passive: true });
+
       return () => {
         window.removeEventListener("scroll", onScroll);
         observer.disconnect();
@@ -73,6 +90,7 @@ export function MotionEffects() {
           card.removeEventListener("pointermove", onPointerMove)
         );
         hero?.removeEventListener("pointermove", onHeroMove);
+        document.removeEventListener("pointerdown", onBtnPointerDown);
       };
     }
 
