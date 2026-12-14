@@ -1310,37 +1310,55 @@ footer.site-footer .fl {
 
 @media (max-width: 600px) {
   table.cmp {
-    font-size: 13px;
+    font-size: 14px;
+    border-collapse: separate;
+    border-spacing: 0;
   }
   .stack thead {
     display: none;
   }
+  .stack tbody {
+    display: grid;
+    gap: 10px;
+  }
   .stack tr {
     display: grid;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--line);
+    gap: 4px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.12);
   }
   .stack td {
-    display: flow-root;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
     border: 0;
-    padding: 3px 0;
-    padding-inline-start: 8em;
-    text-align: start !important;
+    padding: 4px 0;
+    text-align: right !important;
+    font-weight: 600;
   }
   .stack td::before {
     content: attr(data-label);
-    float: inline-start;
-    width: 7.5em;
-    margin-inline-start: -8em;
-    white-space: normal;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--mute);
+    text-align: left;
   }
   .stack td:empty {
     display: none;
   }
   .stack td:first-child {
+    display: block;
     font-weight: 700;
-    padding-inline-start: 0;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: left !important;
+    padding: 0 0 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
   }
   .stack td:first-child::before {
     display: none;
