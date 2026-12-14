@@ -381,6 +381,22 @@ summary:focus-visible {
   }
 }
 
+@media (max-width: 480px) {
+  .logo {
+    font-size: 14.5px;
+    gap: 7px;
+  }
+  .logo i {
+    width: 28px;
+    height: 28px;
+  }
+  .site-nav .btn {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+}
+
 /* hero */
 .hero {
   position: relative;
@@ -858,7 +874,7 @@ summary:focus-visible {
 }
 
 .price {
-  font: 800 40px var(--font-outfit), sans-serif;
+  font: 800 clamp(30px, 8vw, 40px) var(--font-outfit), sans-serif;
   margin: 12px 0 2px;
   white-space: nowrap;
 }
@@ -868,11 +884,34 @@ summary:focus-visible {
   opacity: 0.7;
 }
 
+.discount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  min-height: 28px;
+}
+
 .was {
-  font-size: 14px;
-  opacity: 0.65;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mute);
   text-decoration: line-through;
-  min-height: 22px;
+}
+
+.save-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.35);
 }
 
 .feat {
@@ -1752,7 +1791,7 @@ footer.site-footer {
 
 /* ===== All-in-One Lead Form Modal & Broker Gate ===== */
 .broker-gate-note {
-  margin: -14px 0 22px;
+  margin: 18px 0 0;
   padding: 12px 16px;
   border-radius: 14px;
   background: rgba(253, 246, 227, 0.9);
@@ -1995,14 +2034,44 @@ footer.site-footer {
   .band {
     padding: 36px 16px;
   }
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    padding: 10px 16px;
+  }
+  .site-nav .btn,
+  .sticky-acts .btn {
+    white-space: nowrap;
+    padding: 0 12px;
+  }
   .chart {
-    min-height: 340px;
+    min-height: 350px;
+  }
+  .ticket {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+  .section-cta {
+    padding: 18px 16px;
+  }
+  .section-cta-acts {
+    width: 100%;
+  }
+  .section-cta-acts .btn {
+    flex: 1 1 100%;
+  }
+  .broker-gate-btn {
+    width: 100%;
   }
   .lead-row {
     grid-template-columns: 1fr;
   }
   .lead-modal {
     padding: 22px 18px 20px;
+    max-height: 90dvh;
   }
   .lead-field input,
   .lead-field select {

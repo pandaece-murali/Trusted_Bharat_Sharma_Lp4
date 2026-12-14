@@ -43,14 +43,14 @@ const CONFIG = {
       cta: "Open account via our links",
     },
     {
-      name: "Silver",
-      price: "",
-      per: "",
+      name: "Monthly Plan",
+      price: "$21",
+      per: "/ month",
       was: "",
       pay: "https://your-payment-link/silver",
       cond: false,
       image: "/images/silver-plan.png",
-      imageAlt: "Silver bullion bars representing the Silver plan",
+      imageAlt: "Silver bullion bars representing the Monthly Plan",
       imageKind: "silver" as const,
       feat: [
         "Gold, BTC and major forex signals",
@@ -58,26 +58,26 @@ const CONFIG = {
         "Live trade updates",
         "Weekly market outlook",
       ],
-      cta: "Choose Silver",
+      cta: "Choose Monthly Plan",
     },
     {
-      name: "Gold",
-      price: "",
-      per: "",
-      was: "",
+      name: "Quarterly Plan",
+      price: "$49",
+      per: "/ quarterly",
+      was: "$63",
       hot: "Most popular",
       pay: "https://your-payment-link/gold",
       cond: false,
       image: "/images/gold-plan.jpg",
-      imageAlt: "Fine gold bullion bars and coins representing the Gold plan",
+      imageAlt: "Fine gold bullion bars and coins representing the Quarterly Plan",
       imageKind: "gold" as const,
       feat: [
-        "Everything in Silver",
+        "Everything in Monthly Plan",
         "Priority calls and updates",
         "1-on-1 WhatsApp support",
         "Risk-management guide",
       ],
-      cta: "Choose Gold",
+      cta: "Choose Quarterly Plan",
     },
   ] as Plan[],
   brokers: [
@@ -523,7 +523,7 @@ export default function Home() {
               <tr>
                 <th>Feature</th>
                 <th>Free trial</th>
-                <th>Silver / Gold</th>
+                <th>Monthly / Quarterly</th>
               </tr>
             </thead>
             <tbody>
@@ -531,7 +531,7 @@ export default function Home() {
                 <tr key={row.feature}>
                   <td>{row.feature}</td>
                   <td data-label="Free trial">{row.trial}</td>
-                  <td data-label="Silver / Gold">{row.paid}</td>
+                  <td data-label="Monthly / Quarterly">{row.paid}</td>
                 </tr>
               ))}
             </tbody>
@@ -579,8 +579,8 @@ export default function Home() {
             <div className="section-cta-copy">
               <b>Ready to get started?</b>
               <span>
-                Pick the 15-day free trial or choose Silver / Gold to join the
-                VIP channel.
+                Pick the 15-day free trial or choose the Monthly or Quarterly
+                Plan to join the VIP channel.
               </span>
             </div>
             <div className="section-cta-acts">

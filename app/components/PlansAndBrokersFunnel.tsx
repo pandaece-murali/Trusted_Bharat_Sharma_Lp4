@@ -200,8 +200,8 @@ export function PlansAndBrokersFunnel({
           <div data-reveal="">
             <h2>Choose your plan</h2>
             <p className="lead">
-              Start free for 15 days. Upgrade to Silver or Gold only if the style
-              suits you.
+              Start free for 15 days. Upgrade to Monthly Plan or Quarterly Plan
+              only if the style suits you.
             </p>
           </div>
           <div className="plans">
@@ -243,7 +243,12 @@ export function PlansAndBrokersFunnel({
                     {p.price} <small>{p.per}</small>
                   </div>
                 ) : null}
-                {p.was ? <div className="was">{p.was}</div> : null}
+                {p.was ? (
+                  <div className="discount-row">
+                    <span className="was">{p.was}</span>
+                    <span className="save-badge">Save $14 · 22% OFF</span>
+                  </div>
+                ) : null}
                 {p.cond ? (
                   <ol className="feat cond">
                     {p.feat.map((f) => (
@@ -374,7 +379,7 @@ export function PlansAndBrokersFunnel({
             <div className="section-cta-copy">
               <b>Opened your broker account or prefer direct VIP?</b>
               <span>
-                Compare Free Trial, Silver, and Gold plans.
+                Compare Free Trial, Monthly Plan, and Quarterly Plan.
               </span>
             </div>
             <div className="section-cta-acts">
