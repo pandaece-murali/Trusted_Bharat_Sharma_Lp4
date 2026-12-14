@@ -25,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 16px;
 }
 
 body {
@@ -280,8 +280,7 @@ summary:focus-visible {
 
 /* nav */
 .site-nav {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px) saturate(165%);
@@ -1014,7 +1013,7 @@ summary:focus-visible {
   font: 700 22px var(--font-outfit), sans-serif;
 }
 
-.bk span {
+.bk .bk-card > span {
   font-weight: 600;
   font-size: 17px;
 }
@@ -1057,6 +1056,92 @@ summary:focus-visible {
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 99px;
+}
+
+.bk-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.bk-item .bk-card {
+  height: 100%;
+  padding-top: 26px;
+}
+
+.bk-offer-pill {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-left: 16px;
+  margin-bottom: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+  color: #fbbf24;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 8px 20px -6px rgba(2, 6, 23, 0.35),
+    0 0 0 0 rgba(251, 191, 36, 0.35);
+  animation: offerFloat 3s ease-in-out infinite, offerGlow 2.6s ease-in-out infinite;
+}
+
+.bk-offer-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #34d399;
+}
+
+@keyframes offerFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes offerGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 20px -6px rgba(2, 6, 23, 0.35),
+      0 0 0 0 rgba(251, 191, 36, 0.38);
+  }
+  50% {
+    box-shadow:
+      0 10px 24px -6px rgba(2, 6, 23, 0.42),
+      0 0 0 5px rgba(251, 191, 36, 0);
+  }
+}
+
+.lead-broker-offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lead-broker-offer svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: #059669;
 }
 
 .bk em {
@@ -1557,7 +1642,8 @@ details summary:hover {
   .live-dot,
   .candle-bar,
   .price-pulse,
-  .ticket {
+  .ticket,
+  .bk-offer-pill {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -1796,6 +1882,85 @@ footer.site-footer {
 .plan-media.trial-bg span {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.78);
+}
+
+/* ===== Partner Broker Card SVG Media Banners ===== */
+.bk-media {
+  position: relative;
+  height: 152px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff;
+  text-align: center;
+  padding: 16px;
+}
+
+.bk-media.bk-media-1 {
+  background:
+    radial-gradient(240px 140px at 85% 20%, rgba(251, 191, 36, 0.24), transparent 70%),
+    linear-gradient(135deg, #020617 0%, #0f2922 100%);
+}
+
+.bk-media.bk-media-2 {
+  background:
+    radial-gradient(240px 140px at 85% 20%, rgba(56, 189, 248, 0.22), transparent 70%),
+    linear-gradient(135deg, #020617 0%, #0f172a 55%, #064e3b 100%);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+.bk-media-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bk-card:hover .bk-media-svg {
+  transform: scale(1.04);
+}
+
+.bk-media-pill {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.bk-media.bk-media-2 .bk-media-pill {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.bk-media strong {
+  position: relative;
+  z-index: 1;
+  font: 800 clamp(18px, 2.2vw, 22px) var(--font-outfit), sans-serif;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.bk-media span:last-child {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {

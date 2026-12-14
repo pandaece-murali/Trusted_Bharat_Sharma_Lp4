@@ -20,6 +20,7 @@ export interface PlanItem {
 
 export interface BrokerItem {
   name: string;
+  badge?: string;
   offer: string;
   url: string;
 }
@@ -31,6 +32,109 @@ interface PlansAndBrokersFunnelProps {
 
 function delayStyle(ms: number): CSSProperties {
   return { "--delay": `${ms}ms` } as CSSProperties;
+}
+
+function renderBrokerMedia(idx: number) {
+  if (idx === 0) {
+    return (
+      <div className="bk-media bk-media-1" aria-hidden="true">
+        <svg
+          className="bk-media-svg"
+          viewBox="0 0 320 130"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="264" cy="36" r="34" fill="#FBBF24" fillOpacity="0.14" />
+          <g stroke="#34D399" strokeWidth="2" strokeLinecap="round" opacity="0.55">
+            <line x1="28" y1="84" x2="28" y2="112" />
+            <rect x="23" y="90" width="10" height="16" rx="2" fill="#10B981" />
+            <line x1="50" y1="70" x2="50" y2="108" />
+            <rect x="45" y="78" width="10" height="22" rx="2" fill="#34D399" />
+            <line x1="72" y1="54" x2="72" y2="98" />
+            <rect x="67" y="62" width="10" height="26" rx="2" fill="#FBBF24" />
+          </g>
+          <g transform="translate(234, 24)">
+            <path
+              d="M14 8h32v14c0 9-7 16-16 16s-16-7-16-16V8Z"
+              fill="#FBBF24"
+              fillOpacity="0.24"
+              stroke="#FBBF24"
+              strokeWidth="2.2"
+            />
+            <path
+              d="M14 12H7c0 7 3 11 7 12M46 12h7c0 7-3 11-7 12"
+              stroke="#FBBF24"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M30 38v10M21 48h18"
+              stroke="#FBBF24"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <text
+              x="30"
+              y="26"
+              textAnchor="middle"
+              fill="#FDE68A"
+              fontSize="13"
+              fontWeight="800"
+            >
+              $
+            </text>
+          </g>
+        </svg>
+        <span className="bk-media-pill">Monthly Reward</span>
+        <strong>Chance to Earn $50K USD</strong>
+        <span>Open Account &amp; Trade This Month</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bk-media bk-media-2" aria-hidden="true">
+      <svg
+        className="bk-media-svg"
+        viewBox="0 0 320 130"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="262" cy="40" r="32" fill="#34D399" fillOpacity="0.14" />
+        {/* Palm / Thailand silhouette */}
+        <g stroke="#34D399" strokeWidth="2" strokeLinecap="round" opacity="0.65">
+          <path d="M36 114c2-18 6-32 10-44" />
+          <path d="M46 70c-10-4-18-1-22 6" />
+          <path d="M46 70c-6-10-14-12-22-8" />
+          <path d="M46 70c8-8 16-7 22 0" />
+          <path d="M46 70c10-1 17 5 19 12" />
+        </g>
+        {/* Dubai skyline silhouette */}
+        <g fill="#38BDF8" fillOpacity="0.25" stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.2">
+          <path d="M254 114V66l4-26 4 26v48h-8Z" />
+          <rect x="270" y="78" width="12" height="36" rx="1.5" />
+          <rect x="234" y="86" width="12" height="28" rx="1.5" />
+        </g>
+        {/* Airplane arc */}
+        <path
+          d="M58 46 Q 155 12, 248 38"
+          stroke="#FBBF24"
+          strokeWidth="1.8"
+          strokeDasharray="4 4"
+          opacity="0.7"
+        />
+        <g transform="translate(238, 24) rotate(12)">
+          <path
+            d="M2 10l18-4-7 7 5 8-3 1-6-6-5 2-2-2 4-3-4-3Z"
+            fill="#FBBF24"
+          />
+        </g>
+      </svg>
+      <span className="bk-media-pill">Bonus + Trips Offer</span>
+      <strong>$200 Bonus + Thailand &amp; Dubai</strong>
+      <span>Earn $200 per signup · Exclusive Trips</span>
+    </div>
+  );
 }
 
 const STORAGE_KEY = "phd_fx_lead_registered";
@@ -318,62 +422,71 @@ export function PlansAndBrokersFunnel({
             )}
           </div>
           <div className="bk">
-            {brokers.map((b, idx) =>
-              registered ? (
-                <a
-                  key={b.name}
-                  href={b.url}
-                  rel="noopener noreferrer sponsored"
-                  target="_blank"
-                  className="bk-card card-glow"
-                  data-reveal=""
-                  style={delayStyle(idx * 90)}
-                  data-cta={`broker-${idx + 1}`}
-                >
-                  <div className="bk-head">
-                    <small className="off">Official link</small>
-                    <span className="bk-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                    </span>
-                  </div>
-                  <b>{b.name}</b>
-                  <span>{b.offer}</span>
-                  <em>Open account →</em>
-                </a>
-              ) : (
-                <button
-                  key={b.name}
-                  type="button"
-                  className="bk-card card-glow"
-                  data-reveal=""
-                  style={delayStyle(idx * 90)}
-                  onClick={() => {
-                    setError(null);
-                    setSubmitted(false);
-                    setSelectedPlan("Trial");
-                    setSelectedBroker(b.name);
-                    setModalOpen(true);
-                  }}
-                  data-cta={`broker-${idx + 1}`}
-                >
-                  <div className="bk-head">
-                    <small className="off">Official link</small>
-                    <span className="bk-ico" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" />
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                      </svg>
-                    </span>
-                  </div>
-                  <b>{b.name}</b>
-                  <span>{b.offer}</span>
-                  <em>Fill form &amp; open account →</em>
-                </button>
-              )
-            )}
+            {brokers.map((b, idx) => (
+              <div
+                key={b.name}
+                className="bk-item"
+                data-reveal=""
+                style={delayStyle(idx * 90)}
+              >
+                <div className="bk-offer-pill" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+                  </svg>
+                  <span>{b.badge ?? b.offer}</span>
+                </div>
+                {registered ? (
+                  <a
+                    href={b.url}
+                    rel="noopener noreferrer sponsored"
+                    target="_blank"
+                    className="bk-card card-glow"
+                    data-cta={`broker-${idx + 1}`}
+                  >
+                    {renderBrokerMedia(idx)}
+                    <div className="bk-head">
+                      <small className="off">Official link</small>
+                      <span className="bk-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                      </span>
+                    </div>
+                    <b>{b.name}</b>
+                    <span>{b.offer}</span>
+                    <em>Open account →</em>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="bk-card card-glow"
+                    onClick={() => {
+                      setError(null);
+                      setSubmitted(false);
+                      setSelectedPlan("Trial");
+                      setSelectedBroker(b.name);
+                      setModalOpen(true);
+                    }}
+                    data-cta={`broker-${idx + 1}`}
+                  >
+                    {renderBrokerMedia(idx)}
+                    <div className="bk-head">
+                      <small className="off">Official link</small>
+                      <span className="bk-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="11" width="18" height="11" rx="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </span>
+                    </div>
+                    <b>{b.name}</b>
+                    <span>{b.offer}</span>
+                    <em>Fill form &amp; open account →</em>
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
           <div className="section-cta" data-reveal="">
             <div className="section-cta-copy">
@@ -536,12 +649,24 @@ export function PlansAndBrokersFunnel({
                         ) : null}
                         {brokers.map((b) => (
                           <option key={b.name} value={b.name}>
-                            {b.name}
+                            {b.name} — {b.badge ?? b.offer}
                           </option>
                         ))}
                       </select>
                     </div>
                   </div>
+
+                  {selectedBroker ? (
+                    <div className="lead-broker-offer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+                      </svg>
+                      <span>
+                        <strong>{selectedBroker} Offer:</strong>{" "}
+                        {brokers.find((b) => b.name === selectedBroker)?.offer}
+                      </span>
+                    </div>
+                  ) : null}
 
                   <div className="lead-field">
                     <label htmlFor="lead-telegram">

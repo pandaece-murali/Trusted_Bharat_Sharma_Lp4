@@ -83,11 +83,13 @@ const CONFIG = {
   brokers: [
     {
       name: "Partner Broker 1",
+      badge: "Chance to earn $50k USD this month",
       offer: "Open Account & Chance to earn $50k USD this month.",
       url: "https://my.fisg.com/register/trader?link_id=qduy4q1d&referrer_id=s7IuTP0rO",
     },
     {
       name: "Partner Broker 2",
+      badge: "$200 / signup · Thailand & Dubai Trips",
       offer: "Open Account & Earn $200 per signup / Thailand, Dubai Trips.",
       url: "https://secure.m4marketscrm.com/links/go/14741",
     },
