@@ -200,8 +200,8 @@ export function PlansAndBrokersFunnel({
           <div data-reveal="">
             <h2>Choose your plan</h2>
             <p className="lead">
-              Start free for 15 days. Upgrade to Monthly Plan or Quarterly Plan
-              only if the style suits you.
+              Start free for 15 days. Upgrade to Silver Monthly Plan or Gold
+              Quarterly Plan only if the style suits you.
             </p>
           </div>
           <div className="plans">
@@ -379,7 +379,7 @@ export function PlansAndBrokersFunnel({
             <div className="section-cta-copy">
               <b>Opened your broker account or prefer direct VIP?</b>
               <span>
-                Compare Free Trial, Monthly Plan, and Quarterly Plan.
+                Compare Free Trial, Silver Monthly Plan, and Gold Quarterly Plan.
               </span>
             </div>
             <div className="section-cta-acts">
