@@ -1915,6 +1915,25 @@ footer.site-footer {
   border-color: rgba(52, 211, 153, 0.38);
 }
 
+.bk-media.bk-media-img {
+  padding: 0;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #020617;
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+.bk-media.bk-media-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bk-card:hover .bk-media.bk-media-img img {
+  transform: scale(1.04);
+}
+
 .bk-media-svg {
   position: absolute;
   inset: 0;

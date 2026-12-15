@@ -85,12 +85,16 @@ const CONFIG = {
       name: "Partner Broker 1",
       badge: "Chance to earn $50k USD this month",
       offer: "Open Account & Chance to earn $50k USD this month.",
+      image: "/images/broker-1.jpg",
+      imageAlt: "Open Account & Chance to earn $50K USD this month",
       url: "https://my.fisg.com/register/trader?link_id=qduy4q1d&referrer_id=s7IuTP0rO",
     },
     {
       name: "Partner Broker 2",
       badge: "$200 / signup · Thailand & Dubai Trips",
       offer: "Open Account & Earn $200 per signup / Thailand, Dubai Trips.",
+      image: "/images/broker-2.jpg",
+      imageAlt: "$200 Bonus + Thailand & Dubai exclusive trips offer",
       url: "https://secure.m4marketscrm.com/links/go/14741",
     },
   ],
@@ -146,19 +150,6 @@ const FAQS = [
 
 function delayStyle(ms: number): CSSProperties {
   return { "--delay": `${ms}ms` } as CSSProperties;
-}
-
-function TelegramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2l-11 6.9-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z" />
-    </svg>
-  );
 }
 
 export default function Home() {
@@ -272,14 +263,6 @@ export default function Home() {
               >
                 Get 15 days free
               </a>
-              <a
-                className="btn tg"
-                href={CONFIG.links.telegram}
-                data-cta="hero-telegram"
-              >
-                <TelegramIcon className="ico" />
-                Join free Telegram channel
-              </a>
             </div>
             <div className="micro-trust">
               <span>No membership fee for trial</span>
@@ -377,13 +360,6 @@ export default function Home() {
               </span>
             </div>
             <div className="section-cta-acts">
-              <a
-                className="btn tg"
-                href={CONFIG.links.telegram}
-                data-cta="markets-telegram"
-              >
-                Join free Telegram
-              </a>
               <a className="btn cta" href="#plans" data-cta="markets-trial">
                 Claim 15-day trial →
               </a>
@@ -613,13 +589,6 @@ export default function Home() {
             <a className="btn cta" href="#plans" data-cta="closing-plans">
               Choose Your Plan &amp; Start
             </a>
-            <a
-              className="btn tg"
-              href={CONFIG.links.telegram}
-              data-cta="closing-telegram"
-            >
-              Free Telegram channel
-            </a>
           </div>
         </div>
       </section>
@@ -653,7 +622,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <StickyConversionBar telegramHref={CONFIG.links.telegram} />
+      <StickyConversionBar />
     </>
   );
 }

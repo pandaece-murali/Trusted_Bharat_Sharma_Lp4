@@ -22,6 +22,8 @@ export interface BrokerItem {
   name: string;
   badge?: string;
   offer: string;
+  image?: string;
+  imageAlt?: string;
   url: string;
 }
 
@@ -34,7 +36,21 @@ function delayStyle(ms: number): CSSProperties {
   return { "--delay": `${ms}ms` } as CSSProperties;
 }
 
-function renderBrokerMedia(idx: number) {
+function renderBrokerMedia(broker: BrokerItem, idx: number) {
+  if (broker.image) {
+    return (
+      <div className="bk-media bk-media-img">
+        <Image
+          src={broker.image}
+          alt={broker.imageAlt ?? broker.name}
+          width={640}
+          height={426}
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+    );
+  }
+
   if (idx === 0) {
     return (
       <div className="bk-media bk-media-1" aria-hidden="true">
@@ -443,7 +459,7 @@ export function PlansAndBrokersFunnel({
                     className="bk-card card-glow"
                     data-cta={`broker-${idx + 1}`}
                   >
-                    {renderBrokerMedia(idx)}
+                    {renderBrokerMedia(b, idx)}
                     <div className="bk-head">
                       <small className="off">Official link</small>
                       <span className="bk-ico" aria-hidden="true">
@@ -470,7 +486,7 @@ export function PlansAndBrokersFunnel({
                     }}
                     data-cta={`broker-${idx + 1}`}
                   >
-                    {renderBrokerMedia(idx)}
+                    {renderBrokerMedia(b, idx)}
                     <div className="bk-head">
                       <small className="off">Official link</small>
                       <span className="bk-ico" aria-hidden="true">

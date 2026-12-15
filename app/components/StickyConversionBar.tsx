@@ -2,13 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-interface StickyConversionBarProps {
-  telegramHref: string;
-}
-
-export function StickyConversionBar({
-  telegramHref,
-}: StickyConversionBarProps) {
+export function StickyConversionBar() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -32,13 +26,6 @@ export function StickyConversionBar({
           <span>Gold, BTC &amp; Forex · No fee to join</span>
         </div>
         <div className="sticky-acts">
-          <a
-            className="btn tg hide-sm"
-            href={telegramHref}
-            data-cta="sticky-telegram"
-          >
-            Free Channel
-          </a>
           <a className="btn cta" href="#plans" data-cta="sticky-plans">
             View Plans →
           </a>
