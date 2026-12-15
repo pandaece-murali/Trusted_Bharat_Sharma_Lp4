@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 
 export interface PlanItem {
@@ -159,6 +160,7 @@ export function PlansAndBrokersFunnel({
   plans,
   brokers,
 }: PlansAndBrokersFunnelProps) {
+  const router = useRouter();
   const [registered, setRegistered] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -306,6 +308,19 @@ export function PlansAndBrokersFunnel({
       if (dest.url.startsWith("http")) {
         window.open(dest.url, "_blank", "noopener,noreferrer");
       }
+
+      const tyParams = new URLSearchParams({
+        name: name.trim(),
+        plan: selectedPlan,
+      });
+      if (selectedBroker) {
+        tyParams.set("broker", selectedBroker);
+      }
+      if (dest.url.startsWith("http")) {
+        tyParams.set("dest", dest.url);
+      }
+      setModalOpen(false);
+      router.push(`/thank-you?${tyParams.toString()}`);
     } catch {
       setError("Network error. Please check your connection and try again.");
     } finally {
